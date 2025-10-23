@@ -30,6 +30,27 @@
             font-size: 0.9em;
             color: #555;
         }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 6px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background-color: #0b5fff;
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #084cd6;
+        }
+
     </style>
 </head>
 <body>
@@ -39,7 +60,24 @@
 
         <section id="quadratic-section">
             <h2>Quadratic Solver</h2>
-            <p>Coming soon...</p>
+            <p>Enter the coefficients for your quadratic equation (ax<sup><small>2</small></sup> + bx + c = 0):</p>
+
+            <form id="quadraticform">
+                <label for="a">a:</label>
+                <input type="number" id="a" placeholder="Enter a" required>
+
+                <label for="b">b:</label>
+                <input type="number" id="b" placeholder="Enter b" required>
+
+                <label for="c">c:</label>
+                <input type="number" id="c" placeholder="Enter c" required>
+
+                <br><br>
+                <button type="button" id="solveBtn">Solve Equation</button>
+                <button type="button" id="clearBtn">Clear</button>
+            </form>
+
+            <div id="result" style="margin-top: 20px; font-weight: bold;"></div>
         </section>
 
         <section id="grading-selection">
@@ -52,8 +90,69 @@
         <p>&copy; 2025 Thabo Jumbe | ICT 251 Project</p>
     </footer>
 
-    <script>
-        console.log("ICS Quadratic Solver & Grading System loaded successfully!")
+    <script>        
+        console.log("Quadratic Solver Loaded!");
+
+        // Select elements from the DOM
+        const aInput = document.getElementById("a");
+        const bInput = document.getElementById("b");
+        const cInput = document.getElementById("c");
+        const resultDiv = document.getElementById("result");
+        const solveBtn = document.getElementById("solveBtn");
+        const clearBtn = document.getElementById("clearBtn");
+
+        // Function to calculate discriminant and roots
+        function solveQuadratic() {
+            // Get values from inputs
+            const a = parseFloat(aInput.value);
+            const b = parseFloat(bInput.value);
+            const c = parseFloat(cInput.value);
+
+            // Input validation
+            if (isNaN(a) || isNaN(b) || isNaN(c)) {
+                resultDiv.style.color = "red";
+                resultDiv.textContent = "Please enter valid numbers for a, b, and c.";
+                return;
+            }
+            if (a === 0) {
+                resultDiv.style.color = "red";
+                resultDiv.textContent = "Value of 'a' cannot be 0 (not a quadratic equation).";
+                return;
+            }
+
+            // Compute discriminant
+            const D = (b * b) - (4 * a * c);
+
+            let output = `Discriminant (D) = ${D.toFixed(2)}\n`;
+
+            // Compute roots based on D
+            if (D > 0) {
+                const x1 = (-b + Math.sqrt(D)) / (2 * a);
+                const x2 = (-b - Math.sqrt(D)) / (2 * a);
+                output += `Two distinct real roots:\n x₁ = ${x1.toFixed(2)}, x₂ = ${x2.toFixed(2)}`;
+            } else if (D === 0) {
+                const x = -b / (2 * a);
+                output += `One real repeated root:\n x = ${x.toFixed(2)}`;
+            } else {
+                const realPart = (-b / (2 * a)).toFixed(2);                
+                output += `Two complex roots:\n x₁ = ${realPart}\n x₂ = ${realPart}`;
+            }
+
+            resultDiv.style.color = "black";
+            resultDiv.innerText = output;
+        }
+
+        // Clear function
+        function clearFields() {
+            aInput.value = "";
+            bInput.value = "";
+            cInput.value = "";
+            resultDiv.textContent = "";
+        }
+
+        // Event listeners for buttons
+        solveBtn.addEventListener("click", solveQuadratic);
+        clearBtn.addEventListener("click", clearFields);
     </script>
 </body>
 </html>
